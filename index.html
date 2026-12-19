@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#100F12">
+<title>THE SIGNAL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="frame">
+  <canvas id="view" width="384" height="216"></canvas>
+  <div id="hud" class="hidden">
+    <div id="chap"></div>
+    <div id="frag"></div>
+    <div id="coords"></div>
+    <div id="sys"></div>
+    <div id="prompt"></div>
+    <div id="hint"></div>
+    <div id="sigbar"><i></i></div>
+  </div>
+  <div id="card"><b></b><span></span></div>
+  <div id="fade"></div>
+</div>
+
+<div id="corner" class="hidden">
+  <button id="c-audio" title="Audio">AUDIO</button>
+  <button id="c-fx" title="Reduced effects">FX</button>
+  <button id="c-pause" title="Pause (ESC)">II</button>
+</div>
+
+<section id="title" class="screen">
+  <div class="stack center">
+    <h1>THE SIGNAL</h1>
+    <p class="sub">AN EXPERIMENT IN RECEPTION</p>
+    <button id="t-begin" class="big">[ BEGIN ]</button>
+    <button id="t-audio" class="small">AUDIO: ON</button>
+  </div>
+  <div class="foot">
+    <button id="t-fx" class="small">FX: FULL</button>
+    <button id="t-erase" class="small hidden">ERASE PROGRESS</button>
+  </div>
+</section>
+
+<section id="controls" class="screen hidden">
+  <div class="stack center">
+    <pre class="keys">W A S D / ARROWS     MOVE
+SPACE               EMIT SIGNAL
+E                   INTERACT
+ESC                 PAUSE</pre>
+    <p class="dim blink">PRESS ANY KEY</p>
+  </div>
+</section>
+
+<section id="terminal" class="screen hidden">
+  <div class="panel">
+    <pre id="term-text"></pre>
+    <div id="term-ui"></div>
+    <div id="term-foot" class="dim"></div>
+  </div>
+</section>
+
+<section id="pause" class="screen hidden">
+  <div class="stack center">
+    <h2>PAUSED</h2>
+    <button id="p-resume" class="big">[ RESUME ]</button>
+    <button id="p-audio">AUDIO: ON</button>
+    <button id="p-fx">REDUCED EFFECTS: OFF</button>
+    <button id="p-restart">RESTART</button>
+  </div>
+</section>
+
+<section id="confirm" class="screen hidden">
+  <div class="stack center">
+    <p>ERASE ALL PROGRESS?</p>
+    <p class="dim">THIS CANNOT BE UNDONE.</p>
+    <div class="row">
+      <button id="x-yes">[ YES ]</button>
+      <button id="x-no" class="big">[ NO ]</button>
+    </div>
+  </div>
+</section>
+
+<section id="final" class="screen hidden">
+  <div id="final-scroll"><pre id="final-text"></pre><div id="final-end"></div></div>
+</section>
+
+<div id="touch" class="hidden">
+  <div id="dpad">
+    <button data-k="ArrowUp" class="u">▲</button>
+    <button data-k="ArrowLeft" class="l">◀</button>
+    <button data-k="ArrowRight" class="r">▶</button>
+    <button data-k="ArrowDown" class="d">▼</button>
+  </div>
+  <div id="acts">
+    <button data-k="KeyE" class="e">E</button>
+    <button data-k="Space" class="s">◎</button>
+  </div>
+</div>
+
+<div id="nomodule" class="hidden">
+  <p>THE SIGNAL CANNOT START FROM A LOCAL FILE.</p>
+  <p>SERVE THIS FOLDER OVER HTTP (SEE README.md)<br>OR DEPLOY IT AS A STATIC WEBSITE.</p>
+</div>
+
+<script>
+  if (location.protocol === 'file:') document.getElementById('nomodule').classList.remove('hidden');
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
